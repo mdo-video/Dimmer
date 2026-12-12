@@ -24,6 +24,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.9
+      - name: Apply canonical Fluid design
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error --retry 2 "https://raw.githubusercontent.com/mdo-video/Acqua/616e179685d9d47cb42f95225c1f683db69587b7/design-system/compose/com/mdovideo/fluid/FluidEngine.kt" -o /tmp/FluidEngine.kt
+          cmp /tmp/FluidEngine.kt design-system/FluidEngine.kt
+          python3 tools/apply_fluid.py "$PROJ"
       - name: Compila
         run: gradle assembleRelease --no-daemon
         working-directory: ${{ env.PROJ }}

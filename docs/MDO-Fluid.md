@@ -1,0 +1,2 @@
+# MDO Fluid 1.2 — Dimmer
+Pinned canonical source 616e179685d9d47cb42f95225c1f683db69587b7. CI extracts the original archive, verifies the source module byte-for-byte, then applies checked UI transformations. Main control has shared ring, gradient panels, centered layout and compact toolbar. Preserves AMOLED/Material You, original overlay, emergency controls, accessibility, scheduling, exclusions, preferences and signing. Visual verification on Android remains required.
