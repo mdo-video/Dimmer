@@ -30,6 +30,8 @@ jobs:
           curl --fail --location --silent --show-error --retry 2 "https://raw.githubusercontent.com/mdo-video/Acqua/616e179685d9d47cb42f95225c1f683db69587b7/design-system/compose/com/mdovideo/fluid/FluidEngine.kt" -o /tmp/FluidEngine.kt
           cmp /tmp/FluidEngine.kt design-system/FluidEngine.kt
           python3 tools/apply_fluid.py "$PROJ"
+      - name: Apply approved MDO Fluid launcher icon
+        run: python3 tools/apply_mdo_launcher.py "$PROJ/app/src/main"
       - name: Compila
         run: gradle assembleRelease --no-daemon
         working-directory: ${{ env.PROJ }}
